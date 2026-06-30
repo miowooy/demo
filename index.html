@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crossroads Diesel & Truck Repair — Kentucky</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#15171a;
+    --panel:#1c2024;
+    --panel-light:#252a2f;
+    --accent:#ff7a1a;
+    --accent-2:#ffc233;
+    --text:#f3efe6;
+    --text-muted:#9ca3aa;
+    --border:rgba(243,239,230,0.09);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter',sans-serif;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.display{
+    font-family:'Oswald',sans-serif;
+    text-transform:uppercase;
+    letter-spacing:0.01em;
+  }
+  .mono{font-family:'JetBrains Mono',monospace;}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 24px;}
+  a{color:inherit; text-decoration:none;}
+  img{max-width:100%; display:block;}
+
+  /* header */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(21,23,26,0.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--border);
+  }
+  .header-inner{display:flex; align-items:center; justify-content:space-between; padding:16px 24px; gap:24px;}
+  .logo{display:flex; align-items:center; gap:10px; font-family:'Oswald'; font-weight:700; font-size:19px; text-transform:uppercase; letter-spacing:0.02em;}
+  .logo-mark{width:34px; height:34px; flex-shrink:0;}
+  nav{display:flex; gap:28px; font-size:14px; font-weight:500; color:var(--text-muted);}
+  nav a:hover{color:var(--text);}
+  .header-actions{display:flex; align-items:center; gap:14px;}
+  .phone-link{font-family:'JetBrains Mono'; font-weight:700; font-size:15px; white-space:nowrap;}
+  .phone-link span{color:var(--accent);}
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center;
+    padding:11px 22px; border-radius:3px; font-weight:700; font-size:13px;
+    text-transform:uppercase; letter-spacing:0.04em; white-space:nowrap;
+    transition:transform .15s ease, box-shadow .15s ease;
+    cursor:pointer; border:none;
+  }
+  .btn-primary{background:var(--accent); color:#15171a;}
+  .btn-primary:hover{transform:translateY(-2px); box-shadow:0 8px 20px rgba(255,122,26,0.35);}
+  .btn-outline{background:transparent; color:var(--text); border:1px solid var(--border);}
+  .btn-outline:hover{border-color:var(--accent); color:var(--accent);}
+  @media(max-width:860px){ nav{display:none;} }
+
+  /* hero */
+  .hero{
+    position:relative; overflow:hidden;
+    border-bottom:1px solid var(--border);
+    background:
+      radial-gradient(circle at 85% 20%, rgba(255,122,26,0.10), transparent 45%),
+      linear-gradient(180deg, #15171a 0%, #121315 100%);
+  }
+  .hero-grid{
+    display:grid; grid-template-columns:1.05fr 0.95fr; gap:40px; align-items:center;
+    padding:84px 0 60px;
+  }
+  @media(max-width:900px){ .hero-grid{grid-template-columns:1fr; padding:48px 0 32px;} }
+  .eyebrow{
+    font-family:'JetBrains Mono'; font-size:12.5px; font-weight:700; letter-spacing:0.12em;
+    color:var(--accent); text-transform:uppercase; margin-bottom:18px; display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{content:''; width:22px; height:2px; background:var(--accent); display:inline-block;}
+  .hero h1{font-size:clamp(34px,5vw,56px); line-height:1.04; font-weight:700; margin-bottom:20px;}
+  .hero h1 em{font-style:normal; color:var(--accent);}
+  .hero p.lead{font-size:17px; color:var(--text-muted); max-width:480px; margin-bottom:30px;}
+  .hero-ctas{display:flex; gap:14px; flex-wrap:wrap; margin-bottom:36px;}
+  .badge-row{display:flex; gap:10px; flex-wrap:wrap;}
+  .badge{
+    display:flex; align-items:center; gap:7px;
+    border:1px solid var(--border); border-radius:3px; padding:8px 12px;
+    font-size:12px; color:var(--text-muted); font-weight:600;
+  }
+  .badge svg{width:14px; height:14px; stroke:var(--accent-2); flex-shrink:0;}
+
+  /* truck illustration */
+  .truck-stage{position:relative; padding-top:10px;}
+  .truck-stage svg{width:100%; height:auto;}
+  .truck-stage img{
+    width:100%; height:auto; border-radius:6px; display:block;
+    box-shadow:0 30px 70px rgba(0,0,0,0.55), 0 0 0 1px var(--border);
+  }
+
+  /* stats bar */
+  .stats{
+    background:var(--panel);
+    border-bottom:1px solid var(--border);
+  }
+  .stats-grid{
+    display:grid; grid-template-columns:repeat(4,1fr);
+    padding:30px 0;
+  }
+  .stat{text-align:center; padding:0 12px; border-right:1px solid var(--border);}
+  .stat:last-child{border-right:none;}
+  .stat .num{font-family:'JetBrains Mono'; font-size:clamp(22px,3vw,32px); font-weight:700; color:var(--accent-2);}
+  .stat .label{font-size:11.5px; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.06em; margin-top:4px;}
+  @media(max-width:700px){ .stats-grid{grid-template-columns:repeat(2,1fr); row-gap:24px;} .stat:nth-child(2){border-right:none;} }
+
+  /* sections generic */
+  section{padding:84px 0;}
+  .section-head{max-width:600px; margin-bottom:48px;}
+  .section-head .eyebrow{margin-bottom:14px;}
+  .section-head h2{font-size:clamp(28px,3.4vw,38px); font-weight:700; line-height:1.1;}
+  .section-head p{color:var(--text-muted); margin-top:14px; font-size:15.5px;}
+
+  /* services */
+  .services-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--border); border:1px solid var(--border);}
+  @media(max-width:860px){ .services-grid{grid-template-columns:repeat(2,1fr);} }
+  @media(max-width:560px){ .services-grid{grid-template-columns:1fr;} }
+  .service-card{
+    background:var(--panel); padding:32px 26px;
+    transition:background .2s ease;
+  }
+  .service-card:hover{background:var(--panel-light);}
+  .service-card .icon{width:38px; height:38px; stroke:var(--accent); margin-bottom:18px;}
+  .service-card h3{font-size:17px; font-weight:600; text-transform:none; letter-spacing:0; margin-bottom:8px; font-family:'Inter'; }
+  .service-card p{font-size:14px; color:var(--text-muted);}
+
+  /* process */
+  .process-list{display:grid; grid-template-columns:repeat(4,1fr); gap:24px;}
+  @media(max-width:860px){ .process-list{grid-template-columns:repeat(2,1fr);} }
+  @media(max-width:560px){ .process-list{grid-template-columns:1fr;} }
+  .process-step{position:relative; padding-top:8px;}
+  .process-step .step-num{
+    font-family:'JetBrains Mono'; font-size:13px; font-weight:700; color:var(--accent);
+    border:1px solid var(--accent); border-radius:50%; width:34px; height:34px;
+    display:flex; align-items:center; justify-content:center; margin-bottom:18px;
+  }
+  .process-step h3{font-size:16px; font-weight:600; text-transform:none; letter-spacing:0; font-family:'Inter'; margin-bottom:8px;}
+  .process-step p{font-size:13.5px; color:var(--text-muted);}
+  .process-step:not(:last-child)::after{
+    content:''; position:absolute; top:17px; left:calc(100% - 4px); width:24px; height:1px;
+    background:var(--border);
+  }
+  @media(max-width:860px){ .process-step::after{display:none;} }
+
+  /* why us */
+  .why-grid{display:grid; grid-template-columns:1fr 1fr; gap:54px; align-items:center;}
+  @media(max-width:860px){ .why-grid{grid-template-columns:1fr;} }
+  .why-list{display:flex; flex-direction:column; gap:22px;}
+  .why-item{display:flex; gap:16px;}
+  .why-item .icon{width:24px; height:24px; stroke:var(--accent-2); flex-shrink:0; margin-top:2px;}
+  .why-item h3{font-size:15.5px; font-weight:600; text-transform:none; letter-spacing:0; font-family:'Inter'; margin-bottom:4px;}
+  .why-item p{font-size:13.5px; color:var(--text-muted);}
+  .why-panel{
+    background:var(--panel); border:1px solid var(--border); border-radius:4px; padding:34px;
+    position:relative; overflow:hidden;
+  }
+  .why-panel::before{content:''; position:absolute; top:0; left:0; right:0; height:4px;
+    background:repeating-linear-gradient(135deg, var(--accent) 0 14px, var(--accent-2) 14px 28px);}
+  .why-panel .quote{font-family:'Oswald'; font-size:20px; line-height:1.35; margin-bottom:18px;}
+  .why-panel .who{font-size:13px; color:var(--text-muted);}
+
+  /* testimonials - ticket style */
+  .ticket-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:26px;}
+  @media(max-width:860px){ .ticket-grid{grid-template-columns:1fr;} }
+  .ticket{
+    background:var(--panel); border:1px solid var(--border); border-radius:4px;
+    padding:24px 24px 20px; position:relative;
+  }
+  .ticket-top{display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;
+    border-bottom:1px dashed var(--border); padding-bottom:14px;}
+  .ticket-num{font-family:'JetBrains Mono'; font-size:11.5px; color:var(--text-muted);}
+  .stars{display:flex; gap:2px;}
+  .stars svg{width:13px; height:13px; fill:var(--accent-2);}
+  .ticket p.quote{font-size:14.5px; color:var(--text); margin-bottom:18px; min-height:80px;}
+  .ticket-who{display:flex; justify-content:space-between; font-size:12.5px; color:var(--text-muted);
+    border-top:1px dashed var(--border); padding-top:14px;}
+  .ticket-who strong{color:var(--text); font-weight:600;}
+
+  /* contact */
+  .contact-grid{display:grid; grid-template-columns:1fr 1fr; gap:48px;}
+  @media(max-width:860px){ .contact-grid{grid-template-columns:1fr;} }
+  .field{margin-bottom:16px;}
+  .field label{display:block; font-size:12px; font-weight:600; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.04em; margin-bottom:7px;}
+  .field input, .field select, .field textarea{
+    width:100%; background:var(--panel); border:1px solid var(--border); border-radius:3px;
+    padding:12px 14px; color:var(--text); font-family:'Inter'; font-size:14px;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus{outline:none; border-color:var(--accent);}
+  .two-col{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+  @media(max-width:480px){ .two-col{grid-template-columns:1fr;} }
+  .info-card{background:var(--panel); border:1px solid var(--border); border-radius:4px; padding:28px; margin-bottom:20px;}
+  .info-row{display:flex; gap:14px; padding:12px 0; border-bottom:1px solid var(--border);}
+  .info-row:last-child{border-bottom:none;}
+  .info-row svg{width:18px; height:18px; stroke:var(--accent); flex-shrink:0; margin-top:2px;}
+  .info-row .lbl{font-size:11.5px; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.04em;}
+  .info-row .val{font-size:14.5px; font-weight:500;}
+  .map-frame{border-radius:4px; overflow:hidden; border:1px solid var(--border); height:220px;}
+  .map-frame iframe{width:100%; height:100%; border:0; filter:grayscale(0.4) invert(0.92) contrast(0.9);}
+
+  /* footer */
+  footer{border-top:1px solid var(--border); background:var(--panel); padding:48px 0 24px;}
+  .foot-top{display:flex; justify-content:space-between; gap:40px; flex-wrap:wrap; margin-bottom:36px;}
+  .foot-links{display:flex; gap:60px; flex-wrap:wrap;}
+  .foot-col h4{font-size:12px; text-transform:uppercase; letter-spacing:0.06em; color:var(--text-muted); margin-bottom:14px; font-family:'Inter'; font-weight:700;}
+  .foot-col a, .foot-col p{display:block; font-size:13.5px; color:var(--text); margin-bottom:9px;}
+  .foot-bottom{border-top:1px solid var(--border); padding-top:20px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; font-size:12px; color:var(--text-muted);}
+  .hazard-strip{height:6px; background:repeating-linear-gradient(135deg, var(--accent) 0 14px, #15171a 14px 28px);}
+
+  /* reveal animation */
+  .reveal{opacity:0; transform:translateY(18px); transition:opacity .6s ease, transform .6s ease;}
+  .reveal.show{opacity:1; transform:translateY(0);}
+  @media (prefers-reduced-motion: reduce){ .reveal{opacity:1; transform:none; transition:none;} }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner wrap" style="max-width:1180px; margin:0 auto;">
+    <div class="logo">
+      <svg class="logo-mark" viewBox="0 0 40 40" fill="none">
+        <rect width="40" height="40" rx="4" fill="#ff7a1a"/>
+        <path d="M7 26h6V16l5-6h7l5 6v10h3" stroke="#15171a" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+        <circle cx="14" cy="28" r="3.2" fill="#15171a"/>
+        <circle cx="28" cy="28" r="3.2" fill="#15171a"/>
+      </svg>
+      Crossroads Diesel
+    </div>
+    <nav>
+      <a href="#services">Services</a>
+      <a href="#process">How It Works</a>
+      <a href="#why">Why Us</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <a class="phone-link" href="tel:+16065550142">📞 <span>(606) 555-0142</span></a>
+      <a class="btn btn-primary" href="#contact">Get a Quote</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">In-Shop & Mobile Diesel Repair — London, KY</div>
+      <h1>Your Truck Doesn't<br>Make Money <em>Parked.</em></h1>
+      <p class="lead">Crossroads Diesel keeps independent owner-operators rolling — same-day diagnostics, upfront pricing, and a shop that opens before the sun does.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="tel:+16065550142">Call (606) 555-0142</a>
+        <a class="btn btn-outline" href="#contact">Request Service</a>
+      </div>
+      <div class="badge-row">
+        <div class="badge"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg> DOT Inspections</div>
+        <div class="badge"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg> 24/7 Roadside Line</div>
+        <div class="badge"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg> ASE-Certified Techs</div>
+      </div>
+    </div>
+
+    <div class="truck-stage">
+      <img src="hero-truck.png" alt="Peterbilt semi-truck on a wet highway at night">
+    </div>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="wrap stats-grid">
+    <div class="stat"><div class="num">11,400+</div><div class="label">Trucks Serviced</div></div>
+    <div class="stat"><div class="num">38 min</div><div class="label">Avg. Bay Wait</div></div>
+    <div class="stat"><div class="num">97%</div><div class="label">DOT Pass Rate</div></div>
+    <div class="stat"><div class="num">24/7</div><div class="label">Emergency Line</div></div>
+  </div>
+</div>
+
+<section id="services">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Services</div>
+      <h2>Everything Your Rig Needs, Under One Roof</h2>
+      <p>From routine PM intervals to engine-out repairs, our bays handle Class 7 and 8 trucks, trailers, and reefer units.</p>
+    </div>
+    <div class="services-grid reveal">
+      <div class="service-card">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14.7 6.3a1 1 0 0 0 1.4 0l1.6-1.6a1 1 0 0 0 0-1.4l-1.4-1.4a1 1 0 0 0-1.4 0L13.3 3.5a1 1 0 0 0 0 1.4z"/><path d="m21 21-7.5-7.5"/><path d="m4 21 5-5"/></svg>
+        <h3>Engine Diagnostics & Repair</h3>
+        <p>Full computer diagnostics on all major engine brands, plus in-house overhauls and rebuilds.</p>
+      </div>
+      <div class="service-card">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>
+        <h3>Brake & Air System Service</h3>
+        <p>Air brake adjustments, drum and disc service, and compressor diagnostics done right the first time.</p>
+      </div>
+      <div class="service-card">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>
+        <h3>DOT Inspections & Compliance</h3>
+        <p>Annual DOT inspections, decals, and paperwork handled the same day, no second trip required.</p>
+      </div>
+      <div class="service-card">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/></svg>
+        <h3>Preventive Maintenance Plans</h3>
+        <p>Mileage-based PM schedules that keep small problems from turning into roadside breakdowns.</p>
+      </div>
+      <div class="service-card">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8"/><path d="M12 4v2M12 18v2M4 12h2M18 12h2"/></svg>
+        <h3>Tire & Suspension Service</h3>
+        <p>Steer, drive, and trailer tire replacement, alignments, and suspension component repair.</p>
+      </div>
+      <div class="service-card">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg>
+        <h3>24/7 Roadside & Towing Dispatch</h3>
+        <p>Broke down on I-75 at 2 AM? Our dispatch line connects you to a mobile tech or tow within minutes.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="process" style="background:var(--panel); border-top:1px solid var(--border); border-bottom:1px solid var(--border);">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">How It Works</div>
+      <h2>Back On The Road, Step By Step</h2>
+      <p>No guesswork, no surprise charges. Here's exactly what happens from the moment you pull in.</p>
+    </div>
+    <div class="process-list reveal">
+      <div class="process-step">
+        <div class="step-num">01</div>
+        <h3>Call or Pull In</h3>
+        <p>Tell us what's wrong, or just show up — we triage walk-ins and rolling breakdowns daily.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-num">02</div>
+        <h3>Diagnostic Check</h3>
+        <p>A certified tech runs a full diagnostic so we fix the actual problem, not just the symptom.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-num">03</div>
+        <h3>Upfront Quote</h3>
+        <p>You get a written quote before any work starts — parts, labor, and timeline, no surprises.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-num">04</div>
+        <h3>Repair & Road Test</h3>
+        <p>Every job gets a road test before it leaves the bay. If it's not right, it doesn't roll out.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="why">
+  <div class="wrap why-grid">
+    <div class="reveal">
+      <div class="section-head" style="margin-bottom:30px;">
+        <div class="eyebrow">Why Owner-Operators Choose Us</div>
+        <h2>We Know Downtime Is The Real Cost</h2>
+      </div>
+      <div class="why-list">
+        <div class="why-item">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 2 3 14h7l-1 8 11-13h-7z"/></svg>
+          <div><h3>Fast turnaround</h3><p>Most PM and brake jobs are done same-day. We know every hour parked is an hour unpaid.</p></div>
+        </div>
+        <div class="why-item">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>
+          <div><h3>Transparent pricing</h3><p>Every quote is written, itemized, and approved by you before we touch a wrench.</p></div>
+        </div>
+        <div class="why-item">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+          <div><h3>Open early, open late</h3><p>Bays open at 5 AM and our emergency line never closes — built around your schedule, not ours.</p></div>
+        </div>
+        <div class="why-item">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+          <div><h3>Fleet cards & factoring accepted</h3><p>We work directly with major fuel cards and factoring companies — no out-of-pocket headaches.</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="why-panel">
+        <p class="quote">"A truck parked at a shop isn't a vehicle under repair — it's a paycheck on hold. We built Crossroads around getting that paycheck moving again."</p>
+        <p class="who">— Shop Floor Manager, Crossroads Diesel</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="reviews" style="background:var(--panel); border-top:1px solid var(--border); border-bottom:1px solid var(--border);">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Reviews</div>
+      <h2>What Drivers Are Saying</h2>
+      <p>Placeholder reviews — swap these for real Google reviews once the client's profile is live.</p>
+    </div>
+    <div class="ticket-grid reveal">
+      <div class="ticket">
+        <div class="ticket-top">
+          <span class="ticket-num">WO-04521</span>
+          <div class="stars">
+            <svg viewBox="0 0 20 20"><polygon points="10,1 12.5,7 19,7 13.7,11 15.8,18 10,14 4.2,18 6.3,11 1,7 7.5,7"/></svg>
+            <svg viewBox="0 0 20 20"><polygon points="10,1 12.5,7 19,7 13.7,11 15.8,18 10,14 4.2,18 6.3,11 1,7 7.5,7"/></svg>
+            <svg viewBox="0 0 20 20"><polygon points="10,1 12.5,7 19,7 13.7,11 15.8,18 10,14 4.2,18 6.3,11 1,7 7.5,7"/></svg>
+            <svg viewBox="0 0 20 20"><polygon points="10,1 12.5,7 19,7 13.7,11 15.8,18 10,14 4.2,18 6.3,11 1,7 7.5,7"/></svg>
+            <svg viewBox="0 0 20 20"><polygon points="10,1 12.5,7 19,7 13.7,11 15.8,18 10,14 4.2,18 6.3,11 1,7 7.5,7"/></svg>
+          </div>
+        </div>
+        <p class="quote">Blew a turbo line outside London at midnight. They had a mobile tech out before sunrise and I was rolling again by 9 AM.</p>
+        <div class="ticket-who"><span><strong>R. Hensley</strong></span><span>Freightliner Cascadia</span></div>
+      </div>
+      <div class="ticket">
+        <div class="ticket-top">
+          <span class="ticket-num">WO-04498</span>
+          <div class="stars">
+            <svg viewBox="0 0 20 20"><polygon points="10,1 12.5,7 19,7 13.7,11 15.8,18 10,14 4.2,18 6.3,11 1,7 7.5,7"/></svg>
+            <svg viewBox="0 0 20 20"><polygon points="10,1 12.5,7 19,7 13.7,11 15.8,18 10,14 4.2,18 6.3,11 1,7 7.5,7"/></svg>
+            <svg viewBox="0 0 20 20"><polygon points="10,1 12.5,7 19,7 13.7,11 15.8,18 10,14 4.2,18 6.3,11 1,7 7.5,7"/></svg>
+            <svg viewBox="0 0 20 20"><polygon points="10,1 12.5,7 19,7 13.7,11 15.8,18 10,14 4.2,18 6.3,11 1,7 7.5,7"/></svg>
+            <svg viewBox="0 0 20 20"><polygon points="10,1 12.5,7 19,7 13.7,11 15.8,18 10,14 4.2,18 6.3,11 1,7 7.5,7"/></svg>
+          </div>
+        </div>
+        <p class="quote">First shop that gave me a written quote before touching the truck. No surprise invoice at pickup — that alone earns my repeat business.</p>
+        <div class="ticket-who"><span><strong>D. Okafor</strong></span><span>Peterbilt 389</span></div>
+      </div>
+      <div class="ticket">
+        <div class="ticket-top">
+          <span class="ticket-num">WO-04477</span>
+          <div class="stars">
+            <svg viewBox="0 0 20 20"><polygon points="10,1 12.5,7 19,7 13.7,11 15.8,18 10,14 4.2,18 6.3,11 1,7 7.5,7"/></svg>
+            <svg viewBox="0 0 20 20"><polygon points="10,1 12.5,7 19,7 13.7,11 15.8,18 10,14 4.2,18 6.3,11 1,7 7.5,7"/></svg>
+            <svg viewBox="0 0 20 20"><polygon points="10,1 12.5,7 19,7 13.7,11 15.8,18 10,14 4.2,18 6.3,11 1,7 7.5,7"/></svg>
+            <svg viewBox="0 0 20 20"><polygon points="10,1 12.5,7 19,7 13.7,11 15.8,18 10,14 4.2,18 6.3,11 1,7 7.5,7"/></svg>
+            <svg viewBox="0 0 20 20"><polygon points="10,1 12.5,7 19,7 13.7,11 15.8,18 10,14 4.2,18 6.3,11 1,7 7.5,7"/></svg>
+          </div>
+        </div>
+        <p class="quote">DOT inspection, decal, and an oil change done in one stop before my run to Nashville. In and out in under two hours.</p>
+        <div class="ticket-who"><span><strong>M. Castillo</strong></span><span>Kenworth T680</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Contact</div>
+      <h2>Tell Us What's Wrong — We'll Tell You What It Takes</h2>
+    </div>
+    <div class="contact-grid reveal">
+      <form onsubmit="event.preventDefault(); this.querySelector('.form-msg').style.display='block';">
+        <div class="two-col">
+          <div class="field"><label>Full Name</label><input type="text" required placeholder="John Carter"></div>
+          <div class="field"><label>Phone Number</label><input type="tel" required placeholder="(606) 555-0123"></div>
+        </div>
+        <div class="two-col">
+          <div class="field"><label>Truck Make / Model</label><input type="text" placeholder="e.g. Kenworth T680"></div>
+          <div class="field"><label>Service Needed</label>
+            <select>
+              <option>Engine Diagnostics</option>
+              <option>Brake & Air System</option>
+              <option>DOT Inspection</option>
+              <option>Preventive Maintenance</option>
+              <option>Tire & Suspension</option>
+              <option>24/7 Roadside</option>
+            </select>
+          </div>
+        </div>
+        <div class="field"><label>Describe the Problem</label><textarea rows="4" placeholder="Tell us what you're hearing, seeing, or feeling on the road..."></textarea></div>
+        <button class="btn btn-primary" type="submit" style="width:100%; padding:14px;">Send Request</button>
+        <p class="form-msg" style="display:none; margin-top:14px; font-size:13px; color:var(--accent-2);">This is a demo form — wire it up to email or a CRM before launch.</p>
+      </form>
+
+      <div>
+        <div class="info-card">
+          <div class="info-row">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 10c0 6-9 12-9 12s-9-6-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <div><div class="lbl">Address</div><div class="val">1245 Diesel Way, London, KY 40741</div></div>
+          </div>
+          <div class="info-row">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.4 2.1L8 10a16 16 0 0 0 6 6l1.3-1.4a2 2 0 0 1 2.1-.4c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/></svg>
+            <div><div class="lbl">Phone</div><div class="val">(606) 555-0142</div></div>
+          </div>
+          <div class="info-row">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+            <div><div class="lbl">Hours</div><div class="val">Mon–Sat 5:00 AM – 9:00 PM · 24/7 Emergency Line</div></div>
+          </div>
+        </div>
+        <div class="map-frame">
+          <iframe src="https://www.google.com/maps?q=London,Kentucky&output=embed" loading="lazy"></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="hazard-strip"></div>
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div style="max-width:280px;">
+        <div class="logo" style="margin-bottom:14px;">
+          <svg class="logo-mark" viewBox="0 0 40 40" fill="none">
+            <rect width="40" height="40" rx="4" fill="#ff7a1a"/>
+            <path d="M7 26h6V16l5-6h7l5 6v10h3" stroke="#15171a" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+            <circle cx="14" cy="28" r="3.2" fill="#15171a"/>
+            <circle cx="28" cy="28" r="3.2" fill="#15171a"/>
+          </svg>
+          Crossroads Diesel
+        </div>
+        <p style="font-size:13.5px; color:var(--text-muted);">Proudly keeping Kentucky freight moving — from the Bluegrass to the back roads.</p>
+      </div>
+      <div class="foot-links">
+        <div class="foot-col">
+          <h4>Navigate</h4>
+          <a href="#services">Services</a>
+          <a href="#process">How It Works</a>
+          <a href="#why">Why Us</a>
+          <a href="#reviews">Reviews</a>
+        </div>
+        <div class="foot-col">
+          <h4>Contact</h4>
+          <p>(606) 555-0142</p>
+          <p>1245 Diesel Way</p>
+          <p>London, KY 40741</p>
+        </div>
+        <div class="foot-col">
+          <h4>Hours</h4>
+          <p>Mon–Sat: 5 AM – 9 PM</p>
+          <p>Emergency Line: 24/7</p>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Crossroads Diesel & Truck Repair. Demo template — not a real business.</span>
+      <span>Design demo built with Claude</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('show'); io.unobserve(e.target);} });
+  }, {threshold:0.15});
+  reveals.forEach(el=>io.observe(el));
+</script>
+
+</body>
+</html>
